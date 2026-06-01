@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Divy Patel Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{
+--bg:#f8fafc;--card:#fff;--text:#0f172a;--muted:#64748b;
+--primary:#2563eb;--accent:#14b8a6;--border:#e2e8f0;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,sans-serif;background:var(--bg);color:var(--text)}
+.bg{position:fixed;inset:0;z-index:-1;background:
+radial-gradient(circle at 15% 20%,rgba(37,99,235,.08),transparent 25%),
+radial-gradient(circle at 85% 80%,rgba(20,184,166,.08),transparent 25%)}
+.container{width:min(1280px,92%);margin:auto}
+.glass{background:rgba(255,255,255,.8);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.8);box-shadow:0 10px 30px rgba(0,0,0,.05)}
+nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);width:min(1150px,94%);z-index:100;border-radius:18px}
+.nav-inner{display:flex;justify-content:space-between;align-items:center;padding:16px 20px}
+.links a{margin-left:18px;text-decoration:none;color:var(--muted)}
+.menu-btn{display:none;font-size:24px;cursor:pointer}
+.mobile-menu{display:none;padding:12px 20px;border-top:1px solid var(--border)}
+.mobile-menu a{display:block;padding:12px 0;color:var(--text);text-decoration:none}
+.hero{min-height:100vh;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(4rem,8vw,7rem);line-height:.9;letter-spacing:-4px}
+.badge{display:inline-block;background:#eff6ff;color:var(--primary);padding:8px 14px;border-radius:999px;margin-bottom:20px}
+.hero p{color:var(--muted);max-width:650px;margin-top:16px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
+.stat{padding:18px;border-radius:18px;text-align:center}
+.hero-right{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.feature{padding:24px;border-radius:22px}
+.feature i{font-size:28px;color:var(--primary);margin-bottom:10px}
+section{padding:90px 0}
+.title{font-size:3rem;margin-bottom:10px}
+.sub{color:var(--muted);margin-bottom:30px}
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.skill{padding:24px;border-radius:22px}
+.pills span,.tech span{display:inline-block;padding:8px 12px;background:#f1f5f9;border-radius:999px;margin:4px;font-size:.85rem}
+.timeline{max-width:950px;margin:auto;position:relative}
+.timeline:before{content:'';position:absolute;left:22px;top:0;bottom:0;width:2px;background:var(--primary)}
+.exp{margin-left:70px;margin-bottom:24px;padding:24px;border-radius:22px;position:relative}
+.exp:before{content:'';position:absolute;left:-57px;top:30px;width:14px;height:14px;background:var(--primary);border-radius:50%}
+.projects{display:grid;grid-template-columns:2fr 1fr 1fr;gap:18px}
+.project{overflow:hidden;border-radius:24px}
+.project img{width:100%;height:220px;object-fit:cover;object-position:top center;display:block}
+.big img{height:320px}
+.content{padding:18px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{padding:10px 14px;border-radius:12px;text-decoration:none;color:#fff;background:var(--primary)}
+.github{background:#111827}
+.education{display:grid;gap:18px;max-width:900px;margin:auto}
+.edu{padding:24px;border-radius:22px}
+.contact{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.contact a{text-decoration:none;color:inherit}
+.contact-card{padding:24px;border-radius:22px;text-align:center}
+.contact-card i{font-size:28px;color:var(--primary);margin-bottom:10px}
+.reveal{opacity:0;transform:translateY(30px);transition:.7s}
+.reveal.show{opacity:1;transform:none}
+@media(max-width:900px){
+.links{display:none}.menu-btn{display:block}
+.hero,.skills,.projects{grid-template-columns:1fr}
+.hero-right{display:none}
+.stats{grid-template-columns:1fr 1fr}
+.contact{grid-template-columns:1fr}
+.hero{padding-top:120px;min-height:auto}
+section{padding:60px 0}
+.title{font-size:2rem}
+.hero h1{font-size:3.2rem}
+}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+
+<nav class="glass">
+<div class="nav-inner">
+<b>DP</b>
+<div class="links">
+<a href="#skills">Skills</a>
+<a href="#experience">Experience</a>
+<a href="#projects">Projects</a>
+<a href="#education">Education</a>
+<a href="#contact">Contact</a>
+</div>
+<div class="menu-btn" onclick="toggleMenu()">☰</div>
+</div>
+<div class="mobile-menu" id="mobileMenu">
+<a href="#skills">Skills</a>
+<a href="#experience">Experience</a>
+<a href="#projects">Projects</a>
+<a href="#education">Education</a>
+<a href="#contact">Contact</a>
+</div>
+</nav>
+
+<div class="container hero">
+<div>
+<div class="badge">Computer Science Student</div>
+<h1>Divy<br>Patel</h1>
+<p>Building practical software, AI-powered applications, backend systems and data-driven solutions.</p>
+<div class="stats">
+<div class="glass stat"><b>8.37</b><br>CGPA</div>
+<div class="glass stat"><b>6+</b><br>Projects</div>
+<div class="glass stat"><b>2</b><br>Internships</div>
+<div class="glass stat"><b>2026</b><br>Graduate</div>
+</div>
+</div>
+<div class="hero-right">
+<div class="glass feature"><i class="fa-solid fa-brain"></i><h4>AI & ML</h4></div>
+<div class="glass feature"><i class="fa-solid fa-server"></i><h4>Backend</h4></div>
+<div class="glass feature"><i class="fa-solid fa-chart-line"></i><h4>Analytics</h4></div>
+<div class="glass feature"><i class="fa-solid fa-code"></i><h4>Development</h4></div>
+</div>
+</div>
+
+<section id="skills" class="container reveal">
+<h2 class="title">Tech Stack</h2>
+<div class="skills">
+<div class="glass skill"><h3>Backend</h3><div class="pills"><span>Python</span><span>FastAPI</span><span>Django</span><span>REST APIs</span><span>PostgreSQL</span></div></div>
+<div class="glass skill"><h3>Data</h3><div class="pills"><span>SQL</span><span>Power BI</span><span>Pandas</span><span>NumPy</span></div></div>
+<div class="glass skill"><h3>Machine Learning</h3><div class="pills"><span>CNN</span><span>Scikit-Learn</span><span>Prediction</span></div></div>
+<div class="glass skill"><h3>Tools</h3><div class="pills"><span>Git</span><span>GitHub</span><span>Postman</span><span>VS Code</span></div></div>
+</div>
+</section>
+
+<section id="experience" class="container reveal">
+<h2 class="title">Experience</h2>
+<div class="timeline">
+<div class="glass exp"><h3>Azentra Technologies</h3><p>Data Analyst Intern • Jan 2026 – Mar 2026</p></div>
+<div class="glass exp"><h3>Creart</h3><p>Data Analysis Intern • EDA, Dashboarding & Analytics</p></div>
+</div>
+</section>
+
+<section id="projects" class="container reveal">
+<h2 class="title">Projects</h2>
+<div class="projects">
+<div class="glass project big"><img src="plantai.png" alt="PlantAI project preview"><div class="content"><h3>PlantAI</h3><div class="tech"><span>Python</span><span>FastAPI</span><span>CNN</span></div><div class="btns"><a class="btn" href="https://plantai-v2-production-22c8.up.railway.app/">Live</a><a class="btn github" href="https://github.com/Divy-04">GitHub</a></div></div></div>
+<div class="glass project"><img src="sarkari job.png" alt="Sarkari Job Alert Bot project preview"><div class="content"><h3>Sarkari Job Alert Bot</h3><div class="tech"><span>n8n</span><span>Google Sheet</span><span>Telegram Bot</span></div><div class="btns"><a class="btn github" href="https://github.com/Divy-04">GitHub</a></div></div></div>
+<div class="glass project"><img src="dashboard.png" alt="Courier Dashboard project preview"><div class="content"><h3>Courier Dashboard</h3><div class="tech"><span>Power BI</span><span>Excel</span><span>Analytics</span></div><div class="btns"><a class="btn" href="https://drive.google.com/file/d/1UpzoUv49FvxnNzcDJc7tpEgId4rN2R_T/view?usp=drive_link">Live</a><a class="btn github" href="https://github.com/Divy-04">GitHub</a></div></div></div>
+<div class="glass project"><img src="animalcare.png" alt="AnimalCare project preview"><div class="content"><h3>AnimalCare</h3><div class="tech"><span>Python</span><span>Django</span><span>HTML</span><span>CSS</span><span>JS</span></div><div class="btns"><a class="btn github" href="https://github.com/Divy-04">GitHub</a></div></div></div>
+<div class="glass project"><img src="cricket.png" alt="Cricket Win Prediction project preview"><div class="content"><h3>Cricket Win Prediction</h3><div class="tech"><span>Python</span><span>Machine Learning</span><span>Scikit-Learn</span></div><div class="btns"><a class="btn github" href="https://github.com/Divy-04">GitHub</a></div></div></div>
+<div class="glass project"><img src="gettzone.png" alt="Getzone project preview"><div class="content"><h3>Getzone</h3><div class="tech"><span>HTML</span><span>CSS</span><span>JS</span></div><div class="btns"><a class="btn" href="https://getzone.netlify.app/">Live</a><a class="btn github" href="https://github.com/Divy-04">GitHub</a></div></div></div>
+</div>
+</section>
+
+<section id="education" class="container reveal">
+<h2 class="title">Education</h2>
+<div class="education">
+<div class="glass edu"><h3>🎓 B.E. Computer Science & Engineering</h3><p>NLJIET • 2023–2026 • CGPA 8.37</p></div>
+<div class="glass edu"><h3>💻 Diploma Information Technology</h3><p>Government Polytechnic • 2020–2023</p></div>
+<div class="glass edu"><h3>📘 SSC</h3><p>81% • 2019–2020</p></div>
+</div>
+</section>
+
+<section id="contact" class="container reveal">
+<h2 class="title">Contact</h2>
+<div class="contact">
+<a href="mailto:pateldivy854@gmail.com" class="glass contact-card"><i class="fa-solid fa-envelope"></i><h4>Email</h4><small>pateldivy854@gmail.com</small></a>
+<a href="tel:+918780907986" class="glass contact-card"><i class="fa-solid fa-phone"></i><h4>Phone</h4><small>8780907986</small></a>
+<a href="https://wa.me/918780907986" class="glass contact-card"><i class="fa-brands fa-whatsapp"></i><h4>WhatsApp</h4></a>
+<a href="https://github.com/Divy-04" class="glass contact-card"><i class="fa-brands fa-github"></i><h4>GitHub</h4></a>
+<a href="https://www.linkedin.com/in/divy-patel-2b317a343" class="glass contact-card"><i class="fa-brands fa-linkedin"></i><h4>LinkedIn</h4></a>
+</div>
+</section>
+
+<script>
+function toggleMenu(){
+const m=document.getElementById('mobileMenu');
+m.style.display=m.style.display==='block'?'none':'block';
+}
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}));
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
